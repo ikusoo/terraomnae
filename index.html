@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What makes players pull? Honkai: Star Rail banner revenue</title>
+  <meta name="claude:search" content="Interactive dashboard exploring what explains banner revenue for 59 limited five-star characters in Honkai: Star Rail. Pick a factor, see a scatter plot with live correlation, toggle time adjustment, compare main-push units, and search a character table. Also called a gacha revenue explorer.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Strong or popular: what makes players pull?</h1>
+    <p class="mut">Banner revenue for 59 limited five-star characters in Honkai: Star Rail (versions 1.0 to 4.7). Revenue is Japan-only and estimated, in yen. Try the controls and watch the correlation change.</p>
+
+    <section class="card" aria-label="Explorer">
+      <h2>Explore the relationships</h2>
+      <div class="ctl">
+        <label>
+          Compare revenue with
+          <select id="key">
+            <option value="l">JP likes</option>
+            <option value="p">Performance index</option>
+            <option value="a">Patches since debut</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="tm"> Remove the time trend</label>
+        <label><input type="checkbox" id="solo"> Solo debut banners only</label>
+        <label><input type="checkbox" id="nm"> Hide main-push units</label>
+        <label><input type="checkbox" id="ic" checked> Show character icons</label>
+      </div>
+
+      <svg id="sc" viewBox="0 0 640 360" role="img" aria-label="Scatter plot of revenue against the chosen factor"></svg>
+
+      <div class="lg">
+        <span><i class="sw" style="background: var(--hot)"></i>Main-push unit (hand-picked, provisional)</span>
+        <span><i class="sw" style="background: var(--dot)"></i>Other limited unit</span>
+        <span>Dashed line: best straight-line fit</span>
+      </div>
+
+      <div id="info" class="mut">Hover over a character for a quick look. Click or tap one to open its full stats below.</div>
+      <p id="icn" class="mut" hidden>Character icons are blocked in this preview, so initials are shown. Open the downloaded copy of this page to see the icons.</p>
+
+      <div id="card" class="card" aria-live="polite"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <b id="sr">–</b>
+          <span>Pearson r: how closely the numbers follow a straight line (−1 to +1)</span>
+        </div>
+        <div class="stat">
+          <b id="ss">–</b>
+          <span>Spearman ρ: do the rankings agree?</span>
+        </div>
+        <div class="stat">
+          <b id="sn">–</b>
+          <span id="sl">characters plotted</span>
+        </div>
+        <div class="stat">
+          <b id="sp">–</b>
+          <span>approximate p-value (under 0.05 is unlikely to be chance)</span>
+        </div>
+      </div>
+
+      <p id="note" class="mut"></p>
+    </section>
+
+    <section class="card">
+      <h2>How long do characters stay strong?</h2>
+      <p class="mut">Share of units still rated highly today, grouped by patches since debut. Each group compares different characters at different ages in one snapshot.</p>
+      <div id="coh"></div>
+      <div class="lg">
+        <span><i class="sw" style="background: var(--bar)"></i>Top tier (T0.5 or better)</span>
+        <span><i class="sw" style="background: var(--bar2)"></i>Playable (T1.5 or better)</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What explains revenue when everything is in one model?</h2>
+      <p class="mut">Standardised effects (β) from a four-factor model on all 59 units (9 provisional main-push units). Together they account for about 48% of the differences in debut revenue.</p>
+      <div id="mod"></div>
+    </section>
+
+    <section class="card">
+      <h2>Character table</h2>
+      <div class="ctl">
+        <input type="search" id="q" placeholder="Search a character" aria-label="Search a character">
+        <span class="mut" id="cnt"></span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr id="th"></tr>
+          </thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>What to keep in mind</h2>
+      <ul>
+        <li>Revenue is estimated from app-store rankings for Japan only, not reported sales. Characters who shared a debut banner split its total equally.</li>
+        <li>Strength is today’s Prydwen tier list, but revenue is from each debut, so older characters can look like overperformers.</li>
+        <li>The main-push list was picked by hand with knowledge of sales, so comparisons using it are partly circular.</li>
+        <li>Likes come from a supplied roster and were not independently checked.</li>
+        <li>With 59 characters, correlations below about 0.26 cannot be told apart from chance. These results show association, not cause.</li>
+      </ul>
+    </section>
+
+    <p class="mut" style="font-size: 13px">Character icons come from the Mar-7th/StarRailRes project. Characters and artwork belong to HoYoverse.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
