@@ -1,11 +1,13 @@
 its nothing big buddy just a web to show project
+Ignore the readme this is just a way for me to read 
+
+Press any character and they'll link to the dashboard, thats it
+
+
 
 ## Pages
-- `index.html`: the gallery. Scroll or use the arrow keys, click a card to open it, then "Full stats" opens that unit in the dashboard.
-- `main.html`: the research dashboard. Accepts `?unit=Name`, for example `main.html?unit=Acheron`.
-- Both pages share the light/dark choice (saved in the browser).
 
-## Images to add (gallery cards)
+## Images (just in case)
 Put these files in `images/` (PNG, or change the extension in `index.html`). Until they exist, cards show a plain colour with the name.
 - `images/acheron.png`  (Acheron)
 - `images/firefly.png`  (Firefly)
